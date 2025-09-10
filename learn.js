@@ -1,15 +1,19 @@
-// Find largest / smallest element in an array.
+//Reverse an array without using extra space.
 
-const arr = [1, 8, 7, 4, 6, 99];
+const arr = [19, 3, 6, 4, 3];
 
-function smallestElement(arr) {
-  let num = arr[0];
+function reverseArr(arr) {
+  let left = 0;
+  let right = arr.length - 1;
 
-  for (let i = 0; i < arr.length; i++) {
-    if (arr[i] < num) num = arr[i];
+  while (left < right) {
+    let temp = arr[left];
+    arr[left] = arr[right];
+    arr[right] = temp;
+    left++;
+    right--;
   }
 
-  return num;
+  return arr;
 }
-
-console.log(smallestElement(arr));
+console.log(reverseArr(arr));
