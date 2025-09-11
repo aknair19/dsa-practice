@@ -1,22 +1,19 @@
-//Move all zeros to end (while maintaining order).
-//was asked at an interview (CUBE.ms)
-//[0,2,3,4,6,0,1]     output= [2,3,4,5,1,0,0]
+//Sort array without using built-in functions (bubble, insertion, selection, quick sort).
 
-function shiftZeroToRight(arr) {
-  let x = 0;
-  let n = arr.length;
+//brut force approach
 
-  for (let i = 0; i < n; i++) {
-    if (arr[i] !== 0) {
-      arr[x] = arr[i];
-      x++;
+function sortArray(arr) {
+  let temp;
+
+  for (let i = 0; i < arr.length; i++) {
+    if (arr[i] > arr[i + 1]) {
+      temp = arr[i];
+      arr[i] = arr[i + 1];
+      arr[i + 1] = temp;
+      i = -1;
     }
-  }
-  while (x < n) {
-    arr[x] = 0;
-    x++;
   }
   return arr;
 }
 
-console.log(shiftZeroToRight([1, 0, 7, 88, 0, 7, 0]));
+console.log(sortArray([2, 3, 1, 4, 65, 76, 890]));
